@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stash · Cache eviction laboratory</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">STASH</span>
+    <span class="tag">cache eviction laboratory</span>
+  </div>
+  <div class="top-actions">
+    <span id="clock" class="clock"></span>
+    <button id="themeBtn" class="btn ghost" title="Toggle theme (t)">Theme</button>
+    <button id="helpBtn" class="btn ghost" title="Help (?)">?</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel controls">
+    <h2>Trace</h2>
+    <label>Kind
+      <select id="traceKind">
+        <option value="zipf">Zipf (skewed)</option>
+        <option value="hotset-scan">Hot set + scan</option>
+        <option value="loop">Loop / cyclic</option>
+        <option value="changing">Changing popularity</option>
+        <option value="uniform">Uniform</option>
+        <option value="sequential">Sequential (all unique)</option>
+      </select>
+    </label>
+    <label>Requests <input id="traceN" type="number" value="2000" min="100" max="20000"></label>
+    <label>Distinct keys <input id="traceKeys" type="number" value="200" min="5" max="5000"></label>
+    <button id="genTrace" class="btn primary">Generate trace</button>
+    <button id="runSim" class="btn primary">Run simulation</button>
+
+    <h2>Cache</h2>
+    <label>Capacity <input id="capacity" type="number" value="50" min="1" max="1000"></label>
+    <label>Max size (MRC) <input id="maxSize" type="number" value="100" min="5" max="500"></label>
+    <label>Target miss rate <input id="target" type="number" value="0.05" min="0.001" max="0.5" step="0.01"></label>
+
+    <h2>Policies</h2>
+    <div id="policyList" class="policy-list"></div>
+    <button id="selectAll" class="btn ghost small">All</button>
+    <button id="selectNone" class="btn ghost small">None</button>
+
+    <h2>Actions</h2>
+    <button id="runMrc" class="btn">Miss-ratio curve</button>
+    <button id="runRec" class="btn">Auto-recommend</button>
+  </aside>
+
+  <section class="main">
+    <div class="card viz-card">
+      <div class="card-head">
+        <h3>Cache vault — live eviction stream</h3>
+        <span id="vizStatus" class="muted"></span>
+      </div>
+      <canvas id="vault" width="900" height="260"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3>Miss-ratio curve (LRU)</h3>
+        <span id="mrcStatus" class="muted"></span>
+      </div>
+      <canvas id="mrcChart" width="900" height="220"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Per-policy hit rate over time</h3></div>
+      <canvas id="timelineChart" width="900" height="200"></canvas>
+    </div>
+  </section>
+
+  <aside class="panel results">
+    <div class="card">
+      <div class="card-head"><h3>Leaderboard</h3></div>
+      <div id="leaderboard" class="leaderboard"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Recommendation</h3></div>
+      <div id="recommendation" class="recommendation"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Decision log (sample)</h3></div>
+      <div id="decisions" class="decisions"></div>
+    </div>
+  </aside>
+</main>
+
+<div id="helpModal" class="modal hidden">
+  <div class="modal-body">
+    <h3>Keyboard shortcuts</h3>
+    <ul>
+      <li><kbd>g</kbd> generate trace</li>
+      <li><kbd>r</kbd> run simulation</li>
+      <li><kbd>m</kbd> miss-ratio curve</li>
+      <li><kbd>a</kbd> auto-recommend</li>
+      <li><kbd>t</kbd> toggle theme</li>
+      <li><kbd>?</kbd> this help</li>
+      <li><kbd>Esc</kbd> close</li>
+    </ul>
+    <button id="closeHelp" class="btn">Close</button>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

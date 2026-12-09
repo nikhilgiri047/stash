@@ -1,0 +1,20 @@
+{
+  "name": "stash",
+  "version": "1.0.0",
+  "description": "Stash — a cache eviction laboratory: simulate, compare, and auto-recommend cache replacement policies with miss-ratio curves and explainable decisions.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "stash": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js serve --port 8030",
+    "serve": "node src/cli.js serve",
+    "test": "node --test tests/*.test.js",
+    "lint": "node --check src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

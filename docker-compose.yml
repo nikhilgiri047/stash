@@ -1,0 +1,11 @@
+services:
+  stash:
+    build: .
+    ports:
+      - "8030:8030"
+    volumes:
+      - stash-data:/data
+    environment:
+      - STASH_DATA_DIR=/data
+volumes:
+  stash-data:
