@@ -59,6 +59,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 See [SECURITY.md](SECURITY.md).
 
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=nikhilgiri047/stash&type=Date)](https://star-history.com/#nikhilgiri047/stash&Date)
+
+
+## Badges
+
+![stars](https://img.shields.io/github/stars/nikhilgiri047/stash?style=social)
+![forks](https://img.shields.io/github/forks/nikhilgiri047/stash?style=social)
+![license](https://img.shields.io/github/license/nikhilgiri047/stash)
 ## License
 
 MIT
