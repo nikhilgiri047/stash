@@ -76,3 +76,10 @@ docker compose up --build
 ## Licence
 
 MIT.
+
+
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+See [SECURITY.md](SECURITY.md).
