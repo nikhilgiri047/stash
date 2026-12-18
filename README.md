@@ -1,5 +1,10 @@
 # Stash
 
+![tests](https://img.shields.io/badge/tests-?%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 **A cache eviction laboratory.** Simulate, compare, and auto-recommend cache
 replacement policies — LRU, LFU, FIFO, CLOCK, 2Q, ARC, SIEVE, S3-FIFO,
 TinyLFU, and Bélády's optimal — on a trace you control, with miss-ratio curves,
