@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF=8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stash - Cache Eviction Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .cache-stat { height: 6px; border-radius: 3px; overflow: hidden; margin: 2px; }
+  </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+  <nav class="bg-slate-800 border-b border-slate-700 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-violet-500 bg-clip-text text-transparent">Stash</h1>
+        <p class="text-slate-400 text-sm">Cache Eviction Policy Analysis</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select class="text-sm bg-slate-700 hover:bg-slate-600 px-3 py-1 rounded">Policy</select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Cache Metrics -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-indigo-400 mb-4">Cache Metrics</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Hit Rate</span><span class="text-indigo-400">87%</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Miss Rate</span><span class="text-indigo-400">13%</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Evictions</span><span class="text-indigo-400">45</span></div>
+          </div>
+        </div>
+
+        <!-- Policy Comparison -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-indigo-400 mb-4">Policy Comparison</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">LRU</span><span class="text-indigo-400">91</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">FIFO</span><span class="text-indigo-400">82</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">LFU</span><span class="text-indigo-400">88</span></div>
+          </div>
+        </div>
+
+        <!-- Optimal Size -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-indigo-400 mb-4">Optimal Cache Size</h3>
+          <div class="health-bar">
+            <div class="bg-indigo-500" style="width: 67%"></div>
+          </div>
+          <span class="text-xs text-indigo-400 block mt-1">67% of max</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        <!-- Miss Ratio Curve -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-indigo-400 mb-4">Miss Ratio Curve</h3>
+          <div class="h-8 bg-slate-700 rounded-lg overflow-hidden">
+            <div class="h-full bg-indigo-500" style="width: 45%"></div>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Working set size</p>
+        </div>
+
+        <!-- Policy Recommendation -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-indigo-400 mb-4">Recommendation</h3>
+          <p class="text-slate-400">Use LRU with 500MB for 87% hit rate</p>
+          <button class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 px-4 rounded text-sm mt-2">Apply</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-100 text-xs text-slate-500 py-4 px-6 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto">
+      <p>Stash v1.0.0 · Cache analysis · <a href="#" class="text-indigo-400 hover:underline">Configure</a></p>
+    </div>
+  </footer>
+</body>
+</html>
